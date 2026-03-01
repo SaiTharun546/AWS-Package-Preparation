@@ -1,0 +1,2 @@
+A data type is a classification or categorization that specifies which type of value that  a variable can hold. 
+Data types are essential because they determine how data is stored in memory and what operations can be performed on that data. Python, like many programming languages, supports several built-in data types.

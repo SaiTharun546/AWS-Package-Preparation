@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Python Automation Roadmap</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #232526 0%, #414345 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { 
+            font-size: 2.5em; 
+            margin-bottom: 10px;
+        }
+        .header p { 
+            font-size: 1.1em; 
+            opacity: 0.9;
+        }
+        .content { padding: 30px; }
+        .section {
+            margin-bottom: 40px;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .section h2 .icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .service-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #28a745;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .task-category {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .task-category h4 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .task-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .task-list li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        .task-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .beginner { background: #d4edda; color: #155724; }
+        .intermediate { background: #fff3cd; color: #856404; }
+        .advanced { background: #f8d7da; color: #721c24; }
+        .learning-path {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .learning-path h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .path-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .step {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        .step h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐍 AWS Python Automation Roadmap</h1>
+            <p>Complete Guide for DevOps Engineers</p>
+        </div>
+
+        <div class="content">
+            <div class="highlight">
+                <strong>📌 Focus:</strong> Real-world automation tasks using Python (boto3) for AWS services
+                <br><strong>🎯 Goal:</strong> Master daily DevOps operations, maintenance, and automation
+            </div>
+
+            <div class="learning-path">
+                <h3>🚀 Learning Path Overview</h3>
+                <div class="path-steps">
+                    <div class="step">
+                        <h4>Week 1-2: Foundation</h4>
+                        <p>Setup, boto3 basics, IAM, simple scripts for listing resources</p>
+                    </div>
+                    <div class="step">
+                        <h4>Week 3-6: Core Services</h4>
+                        <p>EC2, S3, RDS automation, backups, cleanup scripts</p>
+                    </div>
+                    <div class="step">
+                        <h4>Week 7-10: Advanced</h4>
+                        <p>Lambda, EventBridge, multi-service orchestration</p>
+                    </div>
+                    <div class="step">
+                        <h4>Week 11+: Production</h4>
+                        <p>CI/CD, monitoring, cost optimization, security automation</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🔧</span>Core Prerequisites</h2>
+                <div class="service-card">
+                    <h3>Essential Skills & Tools</h3>
+                    <div class="task-category">
+                        <ul class="task-list">
+                            <li>Python 3.8+ (virtualenv, pip, logging, error handling)</li>
+                            <li>boto3 library (clients, resources, paginators, waiters)</li>
+                            <li>AWS CLI configuration (profiles, credentials, regions)</li>
+                            <li>IAM concepts (roles, policies, least privilege)</li>
+                            <li>Git version control for scripts</li>
+                            <li>pytest for testing, moto for mocking AWS services</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">☁️</span>Service-Wise Automation Tasks</h2>
+
+                <div class="service-card">
+                    <h3>1. EC2 (Elastic Compute Cloud) <span class="difficulty beginner">Beginner</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🧹 Cleanup & Cost Optimization</h4>
+                        <ul class="task-list">
+                            <li>Stop/start instances on schedule (save costs for dev/test)</li>
+                            <li>Find and terminate unused/idle instances</li>
+                            <li>Clean up unattached EBS volumes</li>
+                            <li>Delete old/unused AMIs and snapshots</li>
+                            <li>Identify instances without proper tags</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>💾 Backup & Recovery</h4>
+                        <ul class="task-list">
+                            <li>Create automated EBS snapshots with retention policy</li>
+                            <li>Create AMIs from running instances (golden images)</li>
+                            <li>Copy snapshots to different regions (DR)</li>
+                            <li>Restore instances from snapshots</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📊 Monitoring & Reporting</h4>
+                        <ul class="task-list">
+                            <li>Generate inventory reports (instance types, sizes, regions)</li>
+                            <li>Monitor CPU/memory utilization and alert</li>
+                            <li>Check instance health and auto-replace failed instances</li>
+                            <li>Track instance uptime and generate availability reports</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🔐 Security & Compliance</h4>
+                        <ul class="task-list">
+                            <li>Audit security groups for open ports (0.0.0.0/0)</li>
+                            <li>Enforce encryption on EBS volumes</li>
+                            <li>Rotate and manage SSH key pairs</li>
+                            <li>Apply mandatory tags to all instances</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>2. S3 (Simple Storage Service) <span class="difficulty beginner">Beginner</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🧹 Cleanup & Lifecycle</h4>
+                        <ul class="task-list">
+                            <li>Delete objects older than X days</li>
+                            <li>Move objects to Glacier/Deep Archive (cost savings)</li>
+                            <li>Clean up incomplete multipart uploads</li>
+                            <li>Remove old versions in versioned buckets</li>
+                            <li>Empty and delete unused buckets</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>💾 Backup & Sync</h4>
+                        <ul class="task-list">
+                            <li>Backup local files to S3 automatically</li>
+                            <li>Cross-region replication setup and monitoring</li>
+                            <li>Sync between buckets (dev to prod promotion)</li>
+                            <li>Restore files from Glacier</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🔐 Security & Access</h4>
+                        <ul class="task-list">
+                            <li>Enforce encryption (SSE-S3, SSE-KMS) on all buckets</li>
+                            <li>Block public access on all buckets</li>
+                            <li>Generate presigned URLs for temporary access</li>
+                            <li>Audit bucket policies for overly permissive access</li>
+                            <li>Enable logging and monitor access patterns</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📊 Monitoring & Reporting</h4>
+                        <ul class="task-list">
+                            <li>Calculate storage costs per bucket</li>
+                            <li>Monitor bucket size growth and alert</li>
+                            <li>Generate inventory reports</li>
+                            <li>Track object count and storage class distribution</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>3. RDS & Databases <span class="difficulty intermediate">Intermediate</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>💾 Backup & Recovery</h4>
+                        <ul class="task-list">
+                            <li>Automated snapshot creation with retention</li>
+                            <li>Export snapshots to S3 for long-term storage</li>
+                            <li>Cross-region snapshot copy for DR</li>
+                            <li>Automated restore testing (spin up from snapshot)</li>
+                            <li>Point-in-time recovery automation</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🧹 Cleanup & Optimization</h4>
+                        <ul class="task-list">
+                            <li>Delete old manual snapshots</li>
+                            <li>Stop/start databases on schedule (dev/test)</li>
+                            <li>Identify underutilized databases (resize recommendations)</li>
+                            <li>Clean up orphaned resources (parameter groups, option groups)</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📊 Monitoring & Alerts</h4>
+                        <ul class="task-list">
+                            <li>Monitor connections, CPU, memory, IOPS</li>
+                            <li>Alert on high replication lag</li>
+                            <li>Track slow queries and performance insights</li>
+                            <li>Generate availability and uptime reports</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🔄 High Availability</h4>
+                        <ul class="task-list">
+                            <li>Automate read replica creation and management</li>
+                            <li>Failover testing automation</li>
+                            <li>Multi-AZ conversion automation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>4. Lambda & Serverless <span class="difficulty intermediate">Intermediate</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🚀 Deployment & Management</h4>
+                        <ul class="task-list">
+                            <li>Package and deploy Lambda functions from code</li>
+                            <li>Create and manage Lambda layers</li>
+                            <li>Update function configurations (memory, timeout, env vars)</li>
+                            <li>Manage aliases and versions</li>
+                            <li>Automate CI/CD pipeline for Lambda deployments</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📊 Monitoring & Troubleshooting</h4>
+                        <ul class="task-list">
+                            <li>Parse CloudWatch Logs for errors</li>
+                            <li>Set up alarms for errors, throttles, duration</li>
+                            <li>Monitor cold starts and optimize</li>
+                            <li>Track invocation counts and costs</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>⚙️ Event-Driven Automation</h4>
+                        <ul class="task-list">
+                            <li>Trigger Lambdas from S3, DynamoDB, SQS events</li>
+                            <li>Schedule Lambda execution (EventBridge/CloudWatch Events)</li>
+                            <li>Chain Lambdas using Step Functions</li>
+                            <li>Process SQS/SNS messages automatically</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>5. IAM (Identity & Access Management) <span class="difficulty intermediate">Intermediate</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>👥 User & Group Management</h4>
+                        <ul class="task-list">
+                            <li>Automate user onboarding (create user, add to groups, generate keys)</li>
+                            <li>Automate user offboarding (delete, revoke access)</li>
+                            <li>Rotate IAM access keys on schedule</li>
+                            <li>Enforce MFA for all users</li>
+                            <li>Generate access reports</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🔐 Security & Compliance</h4>
+                        <ul class="task-list">
+                            <li>Audit overly permissive policies</li>
+                            <li>Find and remove unused IAM users/roles</li>
+                            <li>Detect inline policies (enforce managed policies)</li>
+                            <li>Generate least-privilege policy recommendations</li>
+                            <li>Monitor for root account usage</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🔄 Role Management</h4>
+                        <ul class="task-list">
+                            <li>Create service roles for EC2, Lambda, ECS</li>
+                            <li>Cross-account role setup automation</li>
+                            <li>Update trust policies and permissions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>6. CloudWatch (Monitoring & Logging) <span class="difficulty beginner">Beginner</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🔔 Alerting & Notifications</h4>
+                        <ul class="task-list">
+                            <li>Create alarms for metrics (CPU, disk, memory)</li>
+                            <li>Send notifications to SNS/Slack/Email</li>
+                            <li>Auto-scale based on custom metrics</li>
+                            <li>Create composite alarms</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📊 Logs & Analysis</h4>
+                        <ul class="task-list">
+                            <li>Export logs to S3 for archival</li>
+                            <li>Parse and analyze logs for errors</li>
+                            <li>Create log metric filters</li>
+                            <li>Set up log retention policies</li>
+                            <li>Stream logs to Elasticsearch/Splunk</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📈 Dashboards & Reports</h4>
+                        <ul class="task-list">
+                            <li>Create custom dashboards programmatically</li>
+                            <li>Generate daily/weekly metric reports</li>
+                            <li>Monitor AWS service quotas and limits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>7. SNS & SQS (Messaging) <span class="difficulty beginner">Beginner</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>📧 Notifications</h4>
+                        <ul class="task-list">
+                            <li>Send email/SMS alerts from automation scripts</li>
+                            <li>Fan-out messages to multiple endpoints</li>
+                            <li>Integrate with Slack, PagerDuty, Teams</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📨 Queue Management</h4>
+                        <ul class="task-list">
+                            <li>Create and manage SQS queues</li>
+                            <li>Process messages in batches</li>
+                            <li>Handle dead-letter queues (DLQ)</li>
+                            <li>Purge/requeue messages</li>
+                            <li>Monitor queue depth and alert</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>8. DynamoDB <span class="difficulty intermediate">Intermediate</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>💾 Backup & Recovery</h4>
+                        <ul class="task-list">
+                            <li>Create on-demand backups</li>
+                            <li>Enable point-in-time recovery</li>
+                            <li>Export tables to S3</li>
+                            <li>Restore tables from backups</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>🧹 Cleanup & Optimization</h4>
+                        <ul class="task-list">
+                            <li>Delete expired items using TTL</li>
+                            <li>Scan for and remove orphaned records</li>
+                            <li>Optimize read/write capacity (on-demand vs provisioned)</li>
+                            <li>Monitor table size and alert</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>9. VPC & Networking <span class="difficulty advanced">Advanced</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🔐 Security Automation</h4>
+                        <ul class="task-list">
+                            <li>Audit security groups for open access</li>
+                            <li>Automatically remediate non-compliant security groups</li>
+                            <li>Monitor VPC flow logs for anomalies</li>
+                            <li>Detect unused Elastic IPs and release</li>
+                        </ul>
+                    </div>
+
+                    <div class="task-category">
+                        <h4>📊 Network Monitoring</h4>
+                        <ul class="task-list">
+                            <li>Monitor VPN tunnel status</li>
+                            <li>Track data transfer costs</li>
+                            <li>Analyze VPC flow logs for traffic patterns</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>10. Route53 (DNS) <span class="difficulty beginner">Beginner</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🌐 DNS Management</h4>
+                        <ul class="task-list">
+                            <li>Create/update/delete DNS records programmatically</li>
+                            <li>Automate health checks and failover</li>
+                            <li>Update records during deployments (blue/green)</li>
+                            <li>Monitor query counts and traffic</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>11. CloudFormation & IaC <span class="difficulty advanced">Advanced</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🏗️ Infrastructure Automation</h4>
+                        <ul class="task-list">
+                            <li>Deploy stacks from templates</li>
+                            <li>Update stacks with change sets</li>
+                            <li>Detect and report stack drift</li>
+                            <li>Delete stacks and cleanup resources</li>
+                            <li>Use AWS CDK (Python) for infrastructure as code</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>12. ECS/EKS (Container Services) <span class="difficulty advanced">Advanced</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🐳 Container Management</h4>
+                        <ul class="task-list">
+                            <li>Push Docker images to ECR</li>
+                            <li>Clean up old ECR images</li>
+                            <li>Update ECS services and task definitions</li>
+                            <li>Scale ECS services based on metrics</li>
+                            <li>Manage EKS node groups</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>13. Secrets Manager & Parameter Store <span class="difficulty intermediate">Intermediate</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🔑 Secrets Management</h4>
+                        <ul class="task-list">
+                            <li>Rotate database credentials automatically</li>
+                            <li>Store and retrieve API keys securely</li>
+                            <li>Audit secret usage and access</li>
+                            <li>Migrate secrets between environments</li>
+                            <li>Sync secrets with Parameter Store</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>14. Cost Explorer & Billing <span class="difficulty intermediate">Intermediate</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>💰 Cost Optimization</h4>
+                        <ul class="task-list">
+                            <li>Generate monthly cost reports by service</li>
+                            <li>Find untagged resources (cost allocation)</li>
+                            <li>Identify unused resources (idle EC2, unattached EBS)</li>
+                            <li>Set budget alerts and track spending</li>
+                            <li>Generate savings plan recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>15. CloudTrail & Security <span class="difficulty advanced">Advanced</span></h3>
+                    
+                    <div class="task-category">
+                        <h4>🔍 Audit & Compliance</h4>
+                        <ul class="task-list">
+                            <li>Query CloudTrail logs for suspicious activity</li>
+                            <li>Alert on root account usage</li>
+                            <li>Track API calls and changes</li>
+                            <li>Automate incident response from GuardDuty findings</li>
+                            <li>Generate compliance reports</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🎯</span>Common Real-World Scenarios</h2>
+                
+                <div class="service-card">
+                    <h3>Daily Operations</h3>
+                    <div class="task-category">
+                        <ul class="task-list">
+                            <li>Morning health check: verify all critical services are running</li>
+                            <li>Check CloudWatch alarms and send summary to Slack</li>
+                            <li>Clean up temporary S3 files and logs older than 7 days</li>
+                            <li>Monitor cost anomalies and alert if threshold exceeded</li>
+                            <li>Verify backup completion status</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Weekly Tasks</h3>
+                    <div class="task-category">
+                        <ul class="task-list">
+                            <li>Generate weekly cost report by project/team</li>
+                            <li>Clean up old snapshots and AMIs (>30 days)</li>
+                            <li>Patch compliance check and reporting</li>
+                            <li>Review and cleanup unused security groups</li>
+                            <li>Test disaster recovery procedures</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Monthly Tasks</h3>
+                    <div class="task-category">
+                        <ul class="task-list">
+                            <li>Rotate credentials (IAM keys, database passwords)</li>
+                            <li>Generate compliance and security audit reports</li>
+                            <li>Review and optimize Reserved Instances</li>
+                            <li>Cleanup unused resources across all services</li>
+                            <li>Run cost optimization analysis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Event-Driven Automation</h3>
+                    <div class="task-category">
+                        <ul class="task-list">
+                            <li>Auto-tag resources when created (owner, project, environment)</li>
+                            <li>Send Slack notification when EC2 instance state changes</li>
+                            <li>Auto-backup database when specific file uploaded to S3</li>
+                            <li>Scale applications based on SQS queue depth</li>
+                            <li>Remediate security group violations automatically</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🛠️</span>Practical Project Ideas (Hands-On)</h2>
+                
+                <div class="service-card">
+                    <h3>Project 1: EBS Snapshot Manager <span class="difficulty beginner">Beginner</span></h3>
+                    <div class="task-category">
+                        <p><strong>Goal:</strong> Create automated EBS snapshot lifecycle management</p>
+                        <ul class="task-list">
+                            <li>Create daily snapshots for all tagged volumes</li>
+                            <li>Tag snapshots with creation date and retention period</li>
+                            <li>Delete snapshots older than retention period (e.g., 30 days)</li>
+                            <li>Send daily report of backup status to email</li>
+                            <li>Deploy as scheduled Lambda function</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Project 2: Cost Optimizer Bot <span class="difficulty intermediate">Intermediate</span></h3>
+                    <div class="task-category">
+                        <p><strong>Goal:</strong> Automated cost optimization across AWS account</p>
+                        <ul class="task-list">
+                            <li>Find and stop idle EC2 instances (low CPU for 7+ days)</li>
+                            <li>Identify unattached EBS volumes and delete or alert</li>
+                            <li>Find old snapshots not associated with any AMI</li>
+                            <li>Report on underutilized RDS instances</li>
+                            <li>Generate weekly savings report</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Project 3: Security Compliance Scanner <span class="difficulty intermediate">Intermediate</span></h3>
+                    <div class="task-category">
+                        <p><strong>Goal:</strong> Automated security posture checking</p>
+                        <ul class="task-list">
+                            <li>Scan all S3 buckets for public access</li>
+                            <li>Check security groups for unrestricted access (0.0.0.0/0)</li>
+                            <li>Verify encryption on EBS volumes and RDS databases</li>
+                            <li>Find IAM users without MFA enabled</li>
+                            <li>Generate compliance report and remediation steps</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Project 4: Disaster Recovery Automation <span class="difficulty advanced">Advanced</span></h3>
+                    <div class="task-category">
+                        <p><strong>Goal:</strong> Automated backup and DR capabilities</p>
+                        <ul class="task-list">
+                            <li>Cross-region replication for critical resources</li>
+                            <li>Automated failover testing</li>
+                            <li>Regular restore testing from backups</li>
+                            <li>Document and validate RTO/RPO metrics</li>
+                            <li>Create runbook automation for disaster scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>Project 5: Auto-Scaling Application Monitor <span class="difficulty advanced">Advanced</span></h3>
+                    <div class="task-category">
+                        <p><strong>Goal:</strong> Intelligent application monitoring and scaling</p>
+                        <ul class="task-list">
+                            <li>Monitor application metrics (response time, error rate)</li>
+                            <li>Trigger auto-scaling based on custom metrics</li>
+                            <li>Predict traffic patterns and pre-scale</li>
+                            <li>Send alerts with recommendations</li>
+                            <li>Generate performance reports</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">📚</span>Essential Libraries & Tools</h2>
+                <div class="service-card">
+                    <div class="task-category">
+                        <h4>Core Libraries</h4>
+                        <ul class="task-list">
+                            <li><strong>boto3:</strong> Official AWS SDK for Python</li>
+                            <li><strong>botocore:</strong> Low-level interface to AWS</li>
+                            <li><strong>aws-cdk:</strong> Infrastructure as Code using Python</li>
+                            <li><strong>pytest:</strong> Testing framework</li>
+                            <li><strong>moto:</strong> Mock AWS services for testing</li>
+                        </ul>
+                    </div>
+                    <div class="task-category">
+                        <h4>Helper Libraries</h4>
+                        <ul class="task-list">
+                            <li><strong>python-dateutil:</strong> Date/time manipulation</li>
+                            <li><strong>requests:</strong> HTTP library for API calls</li>
+                            <li><strong>pandas:</strong> Data analysis and reporting</li>
+                            <li><strong>click or argparse:</strong> CLI creation</li>
+                            <li><strong>loguru or structlog:</strong> Enhanced logging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">✅</span>2-Week Starter Checklist</h2>
+                <div class="service-card">
+                    <div class="task-category">
+                        <h4>Week 1: Setup & Basics</h4>
+                        <ul class="task-list">
+                            <li>Install Python 3.8+, create virtual environment</li>
+                            <li>Install boto3 and AWS CLI</li>
+                            <li>Configure AWS credentials and profiles</li>
+                            <li>Write script to list all EC2 instances</li>
+                            <li>Write script to list all S3 buckets and their sizes</li>
+                            <li>Create a script to tag resources</li>
+                        </ul>
+                    </div>
+                    <div class="task-category">
+                        <h4>Week 2: First Automation</h4>
+                        <ul class="task-list">
+                            <li>Build EBS snapshot creation script</li>
+                            <li>Add retention policy (delete old snapshots)</li>
+                            <li>Create Lambda function from your script</li>
+                            <li>Schedule Lambda with EventBridge</li>
+                            <li>Add CloudWatch logging and error handling</li>
+                            <li>Send SNS notification on completion/failure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p><strong>Next Steps:</strong> Pick one service, start with beginner tasks, build a complete project, then move to the next!</p>
+            <p>💡 <em>Tip: Always test in a sandbox/dev account first. Use dry-run modes before making destructive changes.</em></p>
+        </div>
+    </div>
+</body>
+</html>
